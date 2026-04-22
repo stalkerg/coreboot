@@ -21,6 +21,13 @@ config SMMSTORE_V2
 
 if SMMSTORE
 
+config SMMSTORE_4K_BLOCKS
+	bool
+	depends on SMMSTORE_V2
+	help
+	  Use 4 KiB blocks for SMMSTORE v2 instead of the default 64 KiB
+	  block size.
+
 config SMMSTORE_SIZE
 	hex "size of the SMMSTORE FMAP region"
 	default 0x80000
