@@ -138,7 +138,11 @@ Device (BAT0)
 	})
 	Method (_BST, 0, NotSerialized)
 	{
-		PKG1[0] = (ECRD(RefOf(B1ST)) & 0x0f)
+		Local0 = ECRD(RefOf(B1ST)) & 0x0f
+		If ((Local0 & 0x08) && (ECRD(RefOf(ECPS)) & 0x01)) {
+			Local0 &= ~0x01
+		}
+		PKG1[0] = Local0
 		PKG1[1] = ECRD(RefOf(B1PR))
 
 		PKG1[2] = 0xffffffff
