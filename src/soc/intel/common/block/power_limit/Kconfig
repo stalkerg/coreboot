@@ -6,7 +6,7 @@ config SOC_INTEL_COMMON_BLOCK_POWER_LIMIT
 	help
 	  This option allows to configure processor power limit values.
 
-config SOC_INTEL_COMMON_BLOCK_MSR_VR_CURRENT_CONFIG
+config SOC_HAS_MSR_VR_CURRENT_CONFIG
 	bool
 	default y
 	depends on SOC_INTEL_COMMON_BLOCK_POWER_LIMIT

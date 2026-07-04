@@ -26,7 +26,9 @@ config SMMSTORE_4K_BLOCKS
 	depends on SMMSTORE_V2
 	help
 	  Use 4 KiB blocks for SMMSTORE v2 instead of the default 64 KiB
-	  block size.
+	  block size. Select this only when the SMMSTORE FMAP region is
+	  aligned to 4 KiB boundaries and the firmware storage backend can
+	  erase and write the region in 4 KiB units.
 
 config SMMSTORE_SIZE
 	hex "size of the SMMSTORE FMAP region"

@@ -218,7 +218,7 @@ void set_power_limits(u8 power_limit_1_time,
 
 	/* Set Pl4 */
 	if (conf->tdp_pl4) {
-		if (!CONFIG(SOC_INTEL_COMMON_BLOCK_MSR_VR_CURRENT_CONFIG)) {
+		if (!CONFIG(SOC_HAS_MSR_VR_CURRENT_CONFIG)) {
 			printk(BIOS_INFO, "Skipping PL4 MSR programming on this SoC\n");
 		} else {
 			printk(BIOS_INFO, "CPU PL4 = %u Watts\n", conf->tdp_pl4);
